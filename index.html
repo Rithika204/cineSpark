@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CineSpark</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>CineSpark</h1>
+  <button class="wishlist-btn-top" onclick="viewWishlist()">View Wishlist</button>
+  <button class="info-btn" onclick="showInfo()">Offers</button>
+  <button class="updates-btn" onclick="showUpdates()">Updates</button>
+</header>
+
+<div class="controls">
+  <input type="text" id="search" placeholder="Search movies...">
+  <select id="genre-filter">
+    <option value="all">All Genres</option>
+    <option value="Action">Action</option>
+    <option value="Drama">Drama</option>
+    <option value="Comedy">Comedy</option>
+    <option value="Horror">Horror</option>
+    <option value="Sci-Fi">Sci-Fi</option>
+    <option value="Romance">Romance</option>
+  </select>
+  <select id="year-filter"><option value="all">All Years</option></select>
+  <select id="sort-filter">
+    <option value="none">Sort by Rating</option>
+    <option value="high">High → Low</option>
+    <option value="low">Low → High</option>
+  </select>
+</div>
+
+<div class="movies-container" id="movies-container"></div>
+
+<div class="modal" id="movie-modal">
+  <div class="modal-content">
+    <span class="close-btn" onclick="closeModal()">&times;</span>
+    <img id="modal-poster" src="" alt="">
+    <h2 id="modal-title"></h2>
+    <p id="modal-genre-year"></p>
+    <p id="modal-description"></p>
+    <div class="rating">
+      <label for="user-rating">Your Rating:</label>
+      <input type="number" id="user-rating" min="1" max="10">
+      <button onclick="submitUserRating()">Submit</button>
+    </div>
+    <h3>Rating: <span id="modal-rating"></span>/10</h3>
+    <div class="reviews">
+      <div id="review-list"></div>
+      <textarea id="new-review" rows="3" placeholder="Add your review..."></textarea>
+      <button class="review-submit" onclick="addReview()">Submit Review</button>
+    </div>
+  </div>
+</div>
+
+<div class="popup" id="info-popup"></div>
+<div class="popup" id="updates-popup"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
